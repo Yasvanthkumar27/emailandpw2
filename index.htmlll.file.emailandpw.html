@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Signup Form</title>
+
+  <style>
+    body {
+      background: #111;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      margin-top: 80px;
+    }
+
+    form {
+      background: #f5f5f5;
+      padding: 20px;
+      width: 320px;
+      border-radius: 8px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.3);
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin: 4px 0;
+      box-sizing: border-box;
+    }
+
+    button {
+      margin-top: 12px;
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+
+    .error-text {
+      color: red;
+      font-size: 13px;
+      display: none;
+    }
+
+    #statusText {
+      margin-top: 10px;
+      font-size: 14px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <form id="signupForm">
+    <label for="email">Email</label>
+    <input
+      type="text"
+      id="email"
+      onchange="validateEmail()"
+    />
+    <p id="emailError" class="error-text">
+      Make sure email is more than 3 characters and has @ and .
+    </p>
+
+    <label for="password">Password</label>
+    <input
+      type="password"
+      id="password"
+      onchange="validatePassword()"
+    />
+    <p id="passwordError" class="error-text">
+      Make sure password is more than 8 characters
+    </p>
+
+    <button type="button" onclick="handleSubmit()">Submit</button>
+
+    <p id="statusText">All good to go!</p>
+  </form>
+
+  <script>
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const emailError = document.getElementById("emailError");
+    const passwordError = document.getElementById("passwordError");
+    const statusText = document.getElementById("statusText");
+    const form = document.getElementById("signupForm");
+
+    // onchange for email
+    function validateEmail() {
+      const value = emailInput.value.trim();
+      const isValid =
+        value.length > 3 &&
+        value.includes("@") &&
+        value.includes(".");
+
+      if (!isValid) {
+        emailError.style.display = "block";
+      } else {
+        emailError.style.display = "none";
+      }
+      return isValid;
+    }
+
+    // onchange for password
+    function validatePassword() {
+      const value = passwordInput.value;
+      const isValid = value.length > 8;
+
+      if (!isValid) {
+        passwordError.style.display = "block";
+      } else {
+        passwordError.style.display = "none";
+      }
+      return isValid;
+    }
+
+    // onclick of submit button
+    function handleSubmit() {
+      const emailOk = validateEmail();
+      const passwordOk = validatePassword();
+
+      // show either red texts or good-to-go green text
+      if (emailOk && passwordOk) {
+        statusText.style.display = "block";
+        statusText.style.color = "green";
+        statusText.textContent = "All good to go!";
+
+        // confirmation window + alert
+        const confirmed = confirm("Do you want to submit the form?");
+        if (confirmed) {
+          alert("Successful Signup!");
+
+          // clear all values
+          form.reset();
+          emailError.style.display = "none";
+          passwordError.style.display = "none";
+        }
+      } else {
+        statusText.style.display = "none"; // only red error texts visible
+      }
+    }
+
+    // prevent actual submit if someone presses Enter
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+    });
+  </script>
+
+</body>
+</html>
